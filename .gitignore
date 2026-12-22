@@ -1,0 +1,13 @@
+# Pacotes gerados localmente a partir do jogo
+/arquivos/
+*.fat
+*.dat
+
+# Ambiente de desenvolvimento
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

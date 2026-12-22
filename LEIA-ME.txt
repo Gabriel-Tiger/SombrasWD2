@@ -1,0 +1,73 @@
+SombrasWD2 — Watch Dogs 2 para PC (Steam) | Campanha offline
+
+Se baixou o projeto do GitHub, siga o README.md para gerar o pacote primeiro.
+Se já tem os dois arquivos em SombrasWD2\arquivos, siga os passos abaixo.
+Manter esta pasta no diretório do jogo não ativa o mod.
+
+INSTALAÇÃO
+
+1. Feche o jogo. Na Steam, clique com o botão direito em Watch Dogs 2 e abra
+   Propriedades > Geral > Opções de inicialização. Acrescente o argumento
+   abaixo, separado dos demais por um espaço:
+
+   -eac_launcher
+
+   Esse argumento inicia o jogo sem Easy Anti-Cheat e sem multijogador.
+   Não remove o serviço do Windows nem impede conexões do Ubisoft Connect.
+   Não altere a pasta EasyAntiCheat.
+
+2. Antes de copiar o mod, inicie o jogo e confirme no menu o aviso de que
+   o multijogador está desativado. Feche o jogo. Se o modo offline não foi
+   confirmado, confira o argumento antes de prosseguir.
+
+3. Abra SombrasWD2\arquivos e copie os DOIS arquivos:
+   patch3.dat
+   patch3.fat
+
+   Cole diretamente em:
+   Watch_Dogs2\data_win64\
+
+   Eles devem ficar ao lado de patch2.dat e patch2.fat. Não copie a pasta
+   "arquivos" inteira. Se já existir qualquer patch3.dat ou patch3.fat no
+   destino, pare: pode ser de outro mod. Não substitua nem renomeie arquivos.
+
+4. Abra o jogo pela Steam e entre na campanha. Mantenha as opções gráficas
+   atuais. Compare a mesma rua sob o sol, primeiro com a câmera parada e
+   depois girando entre o céu e as fachadas. Se houver flashes intensos,
+   interrompa o teste. Não é necessário reduzir a qualidade das sombras.
+
+COMO DESFAZER / VOLTAR AO ONLINE
+
+Feche o jogo. Retire de data_win64 apenas o patch3.dat e o patch3.fat que
+você copiou no passo 3. Se outro mod os substituiu, confira antes de remover.
+Depois, retire somente -eac_launcher das opções da Steam e reinicie o jogo.
+Não remova patch, patch2, shadersobj ou arquivos do Easy Anti-Cheat.
+
+O QUE FOI CORRIGIDO
+
+O shader SkyLightComputation soma a iluminação ambiente em um grupo de 256
+threads. Sem sincronização, algumas podem ler valores ainda incompletos. O
+mod acrescenta nove barreiras: uma antes de cada uma das oito etapas da soma
+e uma antes da leitura final. Inclui as versões do jogo base e da atualização,
+geradas dos arquivos desta instalação. Não altera controles, saves, perfil
+gráfico, driver ou executáveis. Não foi testado no multijogador.
+
+Os shaders foram validados em Direct3D 11 na RTX 4060 Laptop com iluminação
+sintética. A correção visual também foi confirmada na campanha da versão
+Steam nessa configuração. Se só uma superfície continuar tremendo de perto
+ou uma sombra sumir sempre à mesma distância, pode ser outro problema, como
+geometria sobreposta ou transição de nível de detalhe.
+
+OPCIONAL — REGERAR A PARTIR DOS ORIGINAIS
+
+Na pasta Watch_Dogs2, com Python 3.10+:
+   python -B SombrasWD2\src\gerar.py
+
+O gerador confere as versões de entrada e o resultado. Grava somente em
+SombrasWD2\arquivos, nunca instala o mod. Não requer bibliotecas adicionais.
+
+Referências:
+https://www.pcgamingwiki.com/wiki/Watch_Dogs_2
+https://www.nexusmods.com/watchdogs2/mods/387 (diagnóstico e método nativo de Miru)
+https://docs.rs/disrupt-bigfile/ (formato FAT5 e LZ4LW)
+https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/sync--sm5---asm-
